@@ -9,6 +9,11 @@ def findMovie(key):
     for row in movies:
         print('{0} {1} {2}'.format(row[1], row[2], row[3]))
 
+def addMovie(title, year, actors):
+    cursor = db.cursor()
+    cursor.execute('INSERT INTO movies (title, year, actors)VALUES (?,?,?)', (title, year, actors))
+
+addMovie('Shrek', 2001, ['Cameron Diaz', 'Mike Mayers'])
 findMovie("Indi")
 findMovie("Connery")
 findMovie("Mat")
