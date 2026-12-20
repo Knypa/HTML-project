@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My favourite movies to watch</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        :root {
+            --navy: #172033;
+            --cream: #f7f4ee;
+            --gold: #c99a52;
+            --white: #ffffff;
+            --muted: #6f7480;
+            --border: #e5dfd4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--cream);
+            color: var(--navy);
+            font-family: "DM Sans", sans-serif;
+            font-size: 16px;
+        }
+
+        .hero {
+            padding: 64px 24px 52px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(201, 154, 82, 0.14), transparent 30%),
+                var(--navy);
+            color: var(--white);
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(38px, 7vw, 64px);
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 i {
+            display: inline-block;
+            margin-right: 14px;
+            color: var(--gold);
+            font-size: 0.78em;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 40px auto;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.75fr);
+            gap: 24px;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 14px 40px rgba(23, 32, 51, 0.08);
+            padding: 28px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 22px;
+            font-size: 23px;
+        }
+
+        .panel-heading i {
+            color: var(--gold);
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #movieList li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            min-height: 52px;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.55;
+        }
+
+        #movieList li:last-child {
+            border-bottom: 0;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 4px;
+            accent-color: var(--gold);
+        }
+
+        .movie-details strong {
+            font-size: 17px;
+        }
+
+        .movie-details span {
+            color: var(--muted);
+        }
+
+        .remove-area {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .movie-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .field {
+            display: grid;
+            gap: 8px;
+        }
+
+        .field label {
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            height: 46px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: #fff;
+            color: var(--navy);
+            font-size: 16px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 154, 82, 0.14);
+        }
+
+        .icon-button {
+            display: inline-grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            margin: 0;
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 19px;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .icon-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(23, 32, 51, 0.16);
+        }
+
+        .add-button {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .remove-button {
+            background: #fff0ed;
+            color: #b44b3a;
+        }
+
+        @media (max-width: 760px) {
+            .hero {
+                padding: 48px 20px 40px;
+            }
+
+            .container {
+                width: min(100% - 24px, 1120px);
+                margin: 24px auto;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <h1><i class="fa-solid fa-clapperboard"></i>My favourite movies to watch</h1>
+    </header>
+
+    <main class="container">
+        <div class="row">
+            <section class="panel">
+                <h2 class="panel-heading"><i class="fa-solid fa-film"></i> Titles</h2>
+                <ul id="movieList">
+                    <li><input type="checkbox"><div class="movie-details"><strong>Casablanca</strong> <span>(1942) — Humphrey Bogart and Ingrid Bergman</span></div></li>
+                    <li><input type="checkbox"><div class="movie-details"><strong>Citizen Kane</strong> <span>(1941) — Orson Welles and Joseph Cotten</span></div></li>
+                    <li><input type="checkbox"><div class="movie-details"><strong>Gone with the Wind</strong> <span>(1939) — Clark Gable and Vivien Leigh</span></div></li>
+                    <li><input type="checkbox"><div class="movie-details"><strong>The Wizard of Oz</strong> <span>(1939) — Judy Garland and Frank Morgan</span></div></li>
+                    <li><input type="checkbox"><div class="movie-details"><strong>Singin' in the Rain</strong> <span>(1952) — Gene Kelly and Debbie Reynolds</span></div></li>
+                    <li><input type="checkbox"><div class="movie-details"><strong>Rear Window</strong> <span>(1954) — James Stewart and Grace Kelly</span></div></li>
+                </ul>
+                <div class="remove-area">
+                    <button class="icon-button remove-button" onclick="removeMovie()" aria-label="Remove selected movies" title="Remove selected movies">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2 class="panel-heading"><i class="fa-solid fa-plus"></i> Add a movie</h2>
+                <div class="movie-form">
+                    <div class="field">
+                        <label for="titleInput">Title</label>
+                        <input type="text" id="titleInput" placeholder="Enter movie title">
+                    </div>
+                    <div class="field">
+                        <label for="yearInput">Year</label>
+                        <input type="text" id="yearInput" placeholder="Enter movie year">
+                    </div>
+                    <div class="field">
+                        <label for="actorsInput">Actors</label>
+                        <input type="text" id="actorsInput" placeholder="Enter actors">
+                    </div>
+                    <button class="icon-button add-button" onclick="addMovie()" aria-label="Add movie" title="Add movie">
+                        <i class="fa-solid fa-square-plus"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
