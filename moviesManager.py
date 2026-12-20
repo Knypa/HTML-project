@@ -12,6 +12,7 @@ def findMovie(key):
 def addMovie(title, year, actors):
     cursor = db.cursor()
     cursor.execute('INSERT INTO movies (title, year, actors)VALUES (?,?,?)', (title, year, actors))
+    db.commit()
 
 addMovie('Shrek', 2001, ['Cameron Diaz', 'Mike Mayers'])
 findMovie("Indi")
